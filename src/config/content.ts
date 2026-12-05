@@ -9,7 +9,22 @@ export const siteConfig = {
   },
 };
 
-export const homeContent = {
+export const homeContent: {
+  title: string;
+  description: string;
+  buttons: {
+    about: { text: string; href: string };
+    posts: { text: string; href: string };
+  };
+  images: { light: string; dark: string };
+  upcomingTalk: {
+    title: string;
+    conference: string;
+    date: string;
+    location: string;
+    url: string;
+  } | null;
+} = {
   title: "My Awkward Space",
   description:
     "I’m George Coldham. I work at the intersection of Security and AI in the Microsoft ecosystem — threat protection, identity, browser/session control planes, and the messy reality of how data leaks without malware. I speak at conferences and organise community events to help security professionals level up together.",
@@ -28,13 +43,7 @@ export const homeContent = {
     dark: "/assets/images/tech-background-dark.svg",
   },
   // Set to null to hide the upcoming talk section
-  upcomingTalk: {
-    title: "Authentication for humans, why passkeys finally make sense.",
-    conference: "DDD Perth 2026",
-    date: "October 3, 2026",
-    location: "Optus Stadium, Perth",
-    url: "https://dddperth.com/agenda/2026/talk/1240238",
-  },
+  upcomingTalk: null,
 };
 
 
