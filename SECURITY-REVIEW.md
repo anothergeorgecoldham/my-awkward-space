@@ -9,6 +9,9 @@ Reviewed revision: `a455dc195b952529f7a10767b1ab36bcd20e13e1`
 ## Summary
 
 The committed Astro and Vite versions match published security advisories.
+When this report branch was pushed, GitHub reported 18 vulnerabilities on the
+default branch: 7 high, 9 moderate, and 2 low. Individual alert details were not
+accessible, so the four advisory matches below are not an exhaustive alert list.
 No exploitable vulnerability in the deployed static site was confirmed.
 Severity reflects each advisory, not demonstrated production exposure.
 Confidence scores describe the dependency finding, not exploitability.
@@ -105,8 +108,9 @@ Additional recommendations, not confirmed vulnerabilities:
 This was a read-only assessment of repository source/configuration, committed
 dependency versions, open Dependabot PRs, and public GitHub advisories.
 
-- The repository Dependabot alerts endpoint returned HTTP 403. Actual repository
-  alert counts, statuses, and dismissals could not be confirmed.
+- The repository Dependabot alerts endpoint returned HTTP 403. GitHub's push
+  response reported the aggregate count above, but individual alert packages,
+  statuses, and dismissals could not be inspected.
 - The advisory check covered the principal framework and historical Dependabot
   dependencies, not every transitive package.
 - No dependencies were installed, repository code executed, or deployed-site
