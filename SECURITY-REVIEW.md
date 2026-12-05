@@ -103,7 +103,26 @@ Additional recommendations, not confirmed vulnerabilities:
 - Review the pinned Node `22.23.2` build runtime for supported security patches
   (`netlify.toml:6-7`). Its latest-patch status was not verified.
 
-## Scope and limitations
+## Remediation update
+
+The follow-up maintenance changes update Astro to `7.4.14`, Vite to `8.4.1`,
+Sharp to `0.35.6` in the lockfile, and Netlify's Node runtime to `22.23.5`.
+An override replaces typography's pinned `postcss-selector-parser@6.0.10`
+with the compatible patched `6.1.5` release. The resulting clean install on
+Node `22.23.5` reports zero vulnerabilities with `npm audit --audit-level=low`.
+This audit result does not establish that every GitHub Dependabot alert has
+closed or that no undisclosed vulnerabilities exist.
+
+Weekly Dependabot updates and a clean-install/audit/build workflow are added.
+The expired upcoming event is hidden by setting `homeContent.upcomingTalk` to
+`null`.
+
+Local production-build validation is blocked by DNS resolution of Sessionize,
+the speaking page's existing build-time content source. Netlify's dashboard
+and site URLs also cannot be resolved from this environment. Hosted build,
+browser, and deployment validation must be confirmed before merging.
+
+## Original assessment scope and limitations
 
 This was a read-only assessment of repository source/configuration, committed
 dependency versions, open Dependabot PRs, and public GitHub advisories.
@@ -115,5 +134,6 @@ dependency versions, open Dependabot PRs, and public GitHub advisories.
   dependencies, not every transitive package.
 - No dependencies were installed, repository code executed, or deployed-site
   penetration testing performed.
-- Recommendations are not completed fixes. This report does not change
-  dependencies, deployment configuration, site content, or pull-request states.
+- The original assessment did not change dependencies, deployment
+  configuration, site content, or pull-request states. Follow-up remediation
+  is tracked separately above.

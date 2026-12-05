@@ -34,6 +34,21 @@ All commands are run from the root of the project, from a terminal:
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
 
+## Maintenance
+
+Dependabot checks npm packages and GitHub Actions weekly. Patch and minor npm
+updates are grouped; major updates remain separate. Pull requests and pushes to
+`main` run a clean install, dependency audit, and production build on Node
+22.23.5, matching the Netlify build runtime. Successful builds retain the
+`production-site` artifact for seven days for preview testing.
+
+Typography's selector parser is overridden to the patched, compatible `6.1.5`
+release because the plugin pins an affected version. Remove the override when
+the plugin adopts a patched parser.
+
+Set `homeContent.upcomingTalk` in `src/config/content.ts` to the next event, or
+`null` to hide the upcoming talk section after an event.
+
 ## 📝 Adding New Blog Posts
 
 To add a new blog post:
