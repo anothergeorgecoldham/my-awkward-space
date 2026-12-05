@@ -118,9 +118,22 @@ The expired upcoming event is hidden by setting `homeContent.upcomingTalk` to
 `null`.
 
 Local production-build validation is blocked by DNS resolution of Sessionize,
-the speaking page's existing build-time content source. Netlify's dashboard
-and site URLs also cannot be resolved from this environment. Hosted build,
-browser, and deployment validation must be confirmed before merging.
+the speaking page's existing build-time content source. The GitHub-hosted
+[Build run](https://github.com/anothergeorgecoldham/my-awkward-space/actions/runs/47482224092)
+passed its clean install, audit, full production build, and artifact upload.
+Netlify reported a successful deploy preview for the same application changes.
+
+The hosted production artifact was downloaded and served locally for browser
+checks. All 16 tested page URLs and 14 local assets passed. Article navigation,
+desktop/mobile layouts, light/dark theme persistence, mobile-menu keyboard
+handling, speaking biography/topics, expired-event removal, and 404 handling
+passed. The only browser console error was the deliberately requested missing
+URL; no application console errors were observed.
+
+Netlify's dashboard, preview, and production URLs cannot be resolved from this
+environment, so direct live-host browser checks remain unverified. The repository
+owner explicitly authorized merging and deployment using the passing hosted
+build, local browser checks of that artifact, and Netlify preview checks.
 
 ## Original assessment scope and limitations
 
