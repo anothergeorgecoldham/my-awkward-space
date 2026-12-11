@@ -16,16 +16,16 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@iconify-json/simple-icons": "^1.2.105",
+    "@iconify-json/simple-icons": "^1.2.106",
     "astro": "^7.4.14",
     "iconify-icon": "^3.0.5",
-    "simple-icons": "^16.39.0"
+    "simple-icons": "^16.40.0"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   },
   "overrides": {
     "@tailwindcss/typography": {
