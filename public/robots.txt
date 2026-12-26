@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://my.awkward.space/sitemap.xml
