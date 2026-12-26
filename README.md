@@ -46,8 +46,7 @@ Typography's selector parser is overridden to the patched, compatible `6.1.5`
 release because the plugin pins an affected version. Remove the override when
 the plugin adopts a patched parser.
 
-Set `homeContent.upcomingTalk` in `src/config/content.ts` to the next event, or
-`null` to hide the upcoming talk section after an event.
+See the Speaking page section for how to manage upcoming talks.
 
 ## 📝 Adding New Blog Posts
 
@@ -112,3 +111,28 @@ netlify deploy --prod
 - ✅ Responsive design
 - ✅ Simple, clean styling
 - ✅ Netlify deployment ready
+
+## Speaking page
+
+The static build reads talk titles and descriptions from Sessionize. To refresh
+the offline copy after publishing new sessions, run this from the repository
+root and review the diff before committing.
+
+```sh
+curl -fsS https://sessionize.com/api/speaker/json/d4m9fc7xg4 | node -e '
+  const fs = require("node:fs");
+  const sessions = JSON.parse(fs.readFileSync(0, "utf8")).sessions
+    .map(({id, title, description}) => ({id, title, description}));
+  if (sessions.length) fs.writeFileSync("src/data/sessions.json", JSON.stringify(sessions, null, 2) + "\n");
+'
+```
+
+Edit biographies, session groupings, audience guidance and recent appearances in
+`src/config/speaking.ts`. Unassigned sessions appear under Additional talks.
+Only add verified public bookings to `confirmed` in `src/config/content.ts`.
+Home and Speaking select the next date at build time. Rebuild after an event.
+Sessionize event records can include submissions.
+
+The SVGO overrides use newer major versions of css-select and css-what.
+Remove them when upstream supports the patched dependency tree and confirm
+with `npm ci`, `npm audit` and `npm run build`.

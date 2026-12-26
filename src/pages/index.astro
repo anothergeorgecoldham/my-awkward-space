@@ -6,7 +6,7 @@ import { siteConfig, homeContent } from "../config/content";
 import { getAllPosts } from "../utils/getPosts";
 const posts = getAllPosts();
 const talk = homeContent.upcomingTalk;
-const date = talk ? new Date(talk.date) : null;
+const date = talk ? new Date(talk.date + "T12:00:00") : null;
 ---
 <Layout title={siteConfig.title} description={siteConfig.description}>
 <section class="hero">
