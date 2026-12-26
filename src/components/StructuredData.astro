@@ -1,0 +1,23 @@
+---
+import { siteConfig } from "../config/content";
+const { article } = Astro.props;
+const person = {
+  "@type": "Person",
+  "@id": new URL("/about/#george", Astro.site).href,
+  name: "George Coldham",
+  url: new URL("/about/", Astro.site).href,
+  image: new URL("/assets/images/george-coldham-1200.webp", Astro.site).href,
+  sameAs: [siteConfig.social.github, siteConfig.social.linkedin, "https://sessionize.com/georgecoldham"],
+};
+const entity = article ? {
+  "@type": "BlogPosting",
+  headline: article.title,
+  datePublished: article.date.slice(0, 10) + "T00:00:00+08:00",
+  description: article.description,
+  image: article.image && new URL(article.image, Astro.site).href,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  author: person,
+} : person;
+const data = JSON.stringify({ "@context": "https://schema.org", ...entity }).replaceAll("<", "\\u003c");
+---
+<script is:inline type="application/ld+json" set:html={data}></script>
