@@ -9,7 +9,7 @@ export const GET: APIRoute = ({site}) => {
       <title>${escapeXml(post.title)}</title>
       <description>${escapeXml(post.description || "")}</description>
       <link>${url}</link><guid>${url}</guid>
-      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
+      <pubDate>${new Date(post.date.slice(0, 10) + "T00:00:00+08:00").toUTCString()}</pubDate>
     </item>`;
   });
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
