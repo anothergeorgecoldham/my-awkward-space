@@ -9,6 +9,17 @@ export const siteConfig = {
   },
 };
 
+// Add confirmed public appearances only, using YYYY-MM-DD in the venue's local time.
+type Appearance = {
+  title: string;
+  conference: string;
+  date: string;
+  location: string;
+  url: string;
+};
+const confirmed: Appearance[] = [];
+const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Australia/Perth" });
+
 export const homeContent: {
   title: string;
   description: string;
@@ -17,13 +28,7 @@ export const homeContent: {
     posts: { text: string; href: string };
   };
   images: { light: string; dark: string };
-  upcomingTalk: {
-    title: string;
-    conference: string;
-    date: string;
-    location: string;
-    url: string;
-  } | null;
+  upcomingTalk: Appearance | null;
 } = {
   title: "My Awkward Space",
   description:
@@ -42,8 +47,9 @@ export const homeContent: {
     light: "https://multiplepage-portfolio.edgeone.app/assets/images/tech-background-light.svg",
     dark: "/assets/images/tech-background-dark.svg",
   },
-  // Set to null to hide the upcoming talk section
-  upcomingTalk: null,
+  upcomingTalk: confirmed
+    .filter(event => event.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date))[0] ?? null,
 };
 
 
