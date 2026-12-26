@@ -4,8 +4,8 @@ const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 const syncLabel = () => {
   const dark = html.classList.contains("dark");
   html.style.colorScheme = dark ? "dark" : "light";
-  toggle?.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-  toggle?.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+  toggle?.setAttribute("aria-label", dark ? "Theme — switch to light mode" : "Theme — switch to dark mode");
+  toggle?.setAttribute("title", dark ? "Theme — switch to light mode" : "Theme — switch to dark mode");
 };
 syncLabel();
 toggle?.addEventListener("click", () => {

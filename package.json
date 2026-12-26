@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro check",
+    "quality": "bash checks/quality.sh"
   },
   "keywords": [],
   "author": "",
@@ -20,8 +22,13 @@
     "astro": "^7.5.3"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@tailwindcss/vite": "^4.3.5",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
     "vite": "^8.4.6"
   },
   "overrides": {
