@@ -1,10 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import { banners } from "../utils/banners";
-const { path, alt = "", card = false } = Astro.props;
+const { path, alt = "", card = false, featured = false } = Astro.props;
 const source = banners.get(path);
+const cardWidth = featured ? "min(679px, calc(48.87vw - 19.64px))" : "min(619px, calc(44.8vw - 21px))";
 ---
 {source ? <Image src={source} alt={alt} widths={[480, 800, 1200]}
-  sizes={card ? "(max-width: 700px) 90vw, 600px" : "(max-width: 900px) 90vw, 820px"}
+  sizes={card ? `(max-width: 760px) 90vw, ${cardWidth}` : "min(90vw, 780px)"}
   format="webp" class={card ? "post-cover" : undefined} loading={card ? "lazy" : "eager"} />
   : path && <img src={path} alt={alt} class={card ? "post-cover" : undefined} />}
