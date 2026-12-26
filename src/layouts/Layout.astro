@@ -16,15 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <title>{title}</title><meta name="description" content={description} />
   {!customSEO && <><link rel="canonical" href={canonical} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:image" content={new URL("/assets/images/george-coldham-1200.webp", Astro.site)} /><meta name="twitter:card" content="summary_large_image" /></>}
   <slot name="head" />
-  <script is:inline>
-    (() => {
-      let preference = "dark";
-      try { preference = localStorage.getItem("theme") || "dark"; } catch {}
-      const dark = preference === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : preference !== "light";
-      document.documentElement.classList.toggle("dark", dark);
-      document.documentElement.style.colorScheme = dark ? "dark" : "light";
-    })();
-  </script>
+  <script is:inline src="/theme-init.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
