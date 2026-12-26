@@ -8,6 +8,17 @@ type Metadata = {
   draft: boolean;
   readTime?: string;
   image?: string;
+  imageAlt?: string;
+  keywords?: string[];
+  canonicalURL?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: string;
+  ogImage?: string;
+  twitterCard?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  twitterImage?: string;
   slug?: string;
 };
 
