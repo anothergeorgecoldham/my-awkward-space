@@ -42,9 +42,6 @@ updates are grouped; major updates remain separate. Pull requests and pushes to
 22.23.5, matching the Netlify build runtime. Successful builds retain the
 `production-site` artifact for seven days for preview testing.
 
-Typography's selector parser is overridden to the patched, compatible `6.1.5`
-release because the plugin pins an affected version. Remove the override when
-the plugin adopts a patched parser.
 
 See the Speaking page section for how to manage upcoming talks.
 
