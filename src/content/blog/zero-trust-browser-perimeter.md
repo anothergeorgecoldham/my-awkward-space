@@ -36,7 +36,6 @@ keywords:
   - session hijacking
 ---
 
-![Dark charcoal vaporwave grid with glowing cyan hexagon representing browser security architecture](/assets/images/blog/zero-trust-browser-vaporwave.webp)
 
 # Zero Trust in a SaaS and AI World  
 ## The Browser Is the Enterprise Perimeter

@@ -1,4 +1,5 @@
 ---
+import Banner from "../../components/Banner.astro";
 import Layout from "../../layouts/Layout.astro";
 import { siteConfig } from "../../config/content";
 import { formatDate } from "../../utils/date";
@@ -26,6 +27,6 @@ const f = post.frontmatter;
   </Fragment>
   <article class="article-shell">
     <header class="article-header"><a class="text-link" href="/blog/">← All writing</a><h1>{f.title}</h1><p class="eyebrow">Published <time datetime={String(f.date).slice(0,10)}>{formatDate(f.date)}</time>{f.readTime && <> · {f.readTime}</>}</p></header>
-    <div class="article-body"><Content /></div>
+    <div class="article-body"><Banner path={f.image} alt={f.imageAlt} /><Content /></div>
   </article>
 </Layout>

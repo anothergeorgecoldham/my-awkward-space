@@ -31,7 +31,6 @@ keywords:
   - defender for office 365
 ---
 
-![Checklist of Microsoft 365 security baseline controls](/assets/images/blog/m365-security-baseline-2026-banner.webp)
 
 # A Practical Microsoft 365 Security Baseline for 2026
 
