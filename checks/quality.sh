@@ -6,7 +6,7 @@ if [[ -f tests/check-publication.mjs ]]; then
   node tests/check-publication.mjs
 fi
 NODE_OPTIONS="--import=./checks/offline.mjs" npm run build
-grep -q 'From Demo to Trusted Agent' dist/speaker/index.html
+node checks/snapshot.mjs
 npm run build
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 &
 server=$!

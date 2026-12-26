@@ -16,9 +16,12 @@ try {
   });
   const files = readdirSync('dist', {recursive:true}).filter(f => f.endsWith('.html'));
   const links = new Set();
+  const anchors = new Map();
   for (const file of files) {
     const route = '/' + file.replace(/index\.html$/, '');
     await page.goto(origin + route);
+    anchors.set(route, new Set(await page.locator('[id],a[name]').evaluateAll(nodes =>
+      nodes.flatMap(node => [node.id, node.getAttribute('name')]))));
     for (const link of await page.locator('a[href],img[src],link[href],script[src]').evaluateAll(nodes =>
       nodes.map(node => node.href || node.src))) {
       if (link?.startsWith(origin + "/")) links.add(link);
@@ -30,6 +33,8 @@ try {
     }
   }
   for (const link of links) {
+    const { hash, pathname } = new URL(link);
+    if (hash && !anchors.get(pathname)?.has(decodeURIComponent(hash.slice(1)))) errors.push(link);
     const response = await context.request.get(link);
     if (!response.ok()) errors.push(link);
     await response.dispose();

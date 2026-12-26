@@ -3,6 +3,9 @@
   publish = "dist"
   command = "npm run build"
 
+[context.deploy-preview]
+  command = 'npm run build && printf "%s" "$COMMIT_REF" > dist/preview-revision.txt'
+
 [build.environment]
   NODE_VERSION = "22.23.5"
 

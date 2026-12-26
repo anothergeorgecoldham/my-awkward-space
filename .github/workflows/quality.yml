@@ -21,8 +21,9 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run quality
       - name: Verify Netlify preview security headers
-        if: github.event_name == 'pull_request' && hashFiles('public/theme-init.js') != ''
+        if: github.event_name == 'pull_request'
         env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           for attempt in {1..12}; do
