@@ -1,115 +1,32 @@
-const allMarkdownModules = import.meta.glob<{
-  frontmatter: {
-    title?: string;
-    description?: string;
-    date?: string;
-    readTime?: string;
-    image?: string;
-    slug?: string;
-  };
-  default: any;
-}>('../content/blog/*.md', { eager: true });
+import { publishable } from "./publishing.mjs";
+import type { MarkdownInstance } from "astro";
 
-export interface Post {
+type Metadata = {
   title: string;
   description: string;
   date: string;
-  readTime: string;
-  image: string;
-  slug: string;
-  href: string;
-}
+  draft: boolean;
+  readTime?: string;
+  image?: string;
+  slug?: string;
+};
 
-/**
- * Get all posts from the content directory
- */
-export function getAllPosts(): Post[] {
-  const posts: Post[] = [];
+const files = import.meta.glob<MarkdownInstance<Metadata>>("../content/blog/*.md", { eager: true });
+const now = new Date();
 
-  for (const filePath in allMarkdownModules) {
-    const module = allMarkdownModules[filePath];
-    
-    if (!module) {
-      console.warn(`Failed to load module: ${filePath}`);
-      continue;
-    }
+export const published = Object.values(files)
+  .filter(post => publishable(post.frontmatter, now))
+  .map(post => ({
+    post,
+    slug: post.frontmatter.slug || post.file.split("/").pop()!.replace(/\.md$/, ""),
+  }))
+  .sort((a, b) => b.post.frontmatter.date.localeCompare(a.post.frontmatter.date));
 
-    const frontmatter = module.frontmatter || {};
-    
-    const pathMatch = filePath.match(/\/([^/]+)\.md$/);
-    const fileName = pathMatch ? pathMatch[1] : '';
-    
-    const slug = frontmatter.slug || fileName;
-    
-    if (!slug) {
-      console.warn(`No slug found for file: ${filePath}`);
-      continue;
-    }
-    
-    posts.push({
-      title: frontmatter.title || '',
-      description: frontmatter.description || '',
-      date: frontmatter.date || '',
-      readTime: frontmatter.readTime || '5 min read',
-      image: frontmatter.image || '/assets/images/posts/post1.jpg',
-      slug: slug,
-      href: `/blog/${slug}`,
-    });
-  }
-
-  // Sort by date (newest first)
-  posts.sort((a, b) => {
-    const dateA = new Date(a.date).getTime();
-    const dateB = new Date(b.date).getTime();
-    return dateB - dateA;
-  });
-
-  return posts;
-}
-
-/**
- * Get a single post by slug
- */
-export function getPostBySlug(slug: string): {
-  frontmatter: {
-    title?: string;
-    description?: string;
-    date?: string;
-    readTime?: string;
-    image?: string;
-    slug?: string;
-  };
-  Content: any;
-  slug: string;
-} | null {
-  for (const filePath in allMarkdownModules) {
-    const module = allMarkdownModules[filePath];
-    
-    if (!module) {
-      continue;
-    }
-
-    const frontmatter = module.frontmatter || {};
-    
-    const pathMatch = filePath.match(/\/([^/]+)\.md$/);
-    const fileName = pathMatch ? pathMatch[1] : '';
-    const fileSlug = frontmatter.slug || fileName;
-
-    if (fileSlug === slug) {
-      return {
-        frontmatter,
-        Content: module.default,
-        slug: fileSlug,
-      };
-    }
-  }
-
-  return null;
-}
-
-/**
- * Get all post slugs for static generation
- */
-export function getAllPostSlugs(): string[] {
-  return getAllPosts().map((post) => post.slug);
+export function getAllPosts() {
+  return published.map(({ post, slug }) => ({
+    ...post.frontmatter,
+    readTime: post.frontmatter.readTime || "5 min read",
+    slug,
+    href: `/blog/${slug}/`,
+  }));
 }
