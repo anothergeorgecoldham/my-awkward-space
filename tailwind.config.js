@@ -26,27 +26,7 @@ export default {
       letterSpacing: {
         tightish: '-0.02em',
       },
-      typography: (theme) => ({
-        DEFAULT: {
-          css: {
-            color: theme('colors.neutral.300'),
-            a: {
-              color: theme('colors.accent.primary'),
-              textUnderlineOffset: '4px',
-            },
-            h1: {
-              color: theme('colors.neutral.100'),
-              letterSpacing: theme('letterSpacing.tightish'),
-            },
-            h2: {
-              color: theme('colors.neutral.100'),
-              letterSpacing: theme('letterSpacing.tightish'),
-            },
-          },
-        },
-      }),
     },
   },
-  plugins: [require('@tailwindcss/typography')],
   darkMode: 'class',
 }

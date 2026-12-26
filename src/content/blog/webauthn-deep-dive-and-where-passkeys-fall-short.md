@@ -36,7 +36,6 @@ keywords:
   - identity architecture
 ---
 
-![WebAuthn Technical Banner](/assets/images/blog/webauthn-technical-deep-dive-banner.webp)
 
 # WebAuthn Under the Hood and Where Passkeys Still Fall Short
 
