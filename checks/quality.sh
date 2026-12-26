@@ -11,9 +11,12 @@ npm run build
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 &
 server=$!
 trap 'kill "$server" || true' EXIT
-curl -fsS --retry 4 --retry-connrefused http://127.0.0.1:4173/ -o /dev/null
+curl -fs --retry 4 --retry-connrefused http://127.0.0.1:4173/ -o /dev/null
 node checks/browser.mjs
-export CHROME_PATH="${CHROME_PATH:-$(node -p "require('playwright').chromium.executablePath()")}"
+if [[ -z "${CHROME_PATH:-}" ]]; then
+  CHROME_PATH=$(command -v google-chrome || node -p "require('playwright').chromium.executablePath()")
+  export CHROME_PATH
+fi
 mkdir -p node_modules/.cache
 node_modules/.bin/lighthouse http://127.0.0.1:4173/ --only-categories=performance --quiet \
   --chrome-flags="--headless --disable-dev-shm-usage" --output=json --output-path=./node_modules/.cache/lighthouse.json
