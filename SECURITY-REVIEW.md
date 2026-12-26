@@ -1,5 +1,11 @@
 # Security and maintenance review
 
+## Dependency refresh, 26 December 2026
+
+The current update uses Astro 7.5.3 and Vite 8.4.6. Removing Tailwind Typography also removes the need for its parser override. The scoped SVGO overrides remain in place. A clean install with lifecycle scripts disabled, npm audit (zero findings) and the production build passed locally. The report below describes the earlier revision and its historical findings.
+
+## Archived review
+
 Review date: 2026-12-05
 
 Reviewed branch: `main`
