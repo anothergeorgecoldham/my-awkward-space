@@ -5,6 +5,7 @@ import { publishable } from '../src/utils/publishing.mjs';
 test('only explicitly released articles with valid dates are public', () => {
   const now = new Date('2026-02-28T16:00:00Z');
   const date = '2026-03-01';
+  assert.equal(publishable({draft:false, date:new Date(date)}, now), true);
   assert.equal(publishable({draft:false, date:date+"T00:00:00.000Z"}, now), true);
   for (const draft of [true, 'false', undefined, null]) {
     assert.equal(publishable({draft, date}, now), false);

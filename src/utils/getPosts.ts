@@ -1,10 +1,10 @@
-import { publishable } from "./publishing.mjs";
+import { calendarDate, publishable } from "./publishing.mjs";
 import type { MarkdownInstance } from "astro";
 
 type Metadata = {
   title: string;
   description: string;
-  date: string;
+  date: string | Date;
   draft: boolean;
   readTime?: string;
   image?: string;
@@ -28,7 +28,7 @@ const now = new Date();
 export const published = Object.values(files)
   .filter(post => publishable(post.frontmatter, now))
   .map(post => ({
-    post,
+    post: { ...post, frontmatter: { ...post.frontmatter, date: calendarDate(post.frontmatter.date) } },
     slug: post.frontmatter.slug || post.file.split("/").pop()!.replace(/\.md$/, ""),
   }))
   .sort((a, b) => b.post.frontmatter.date.localeCompare(a.post.frontmatter.date));
