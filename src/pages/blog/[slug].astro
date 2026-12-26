@@ -2,9 +2,9 @@
 import Layout from "../../layouts/Layout.astro";
 import { siteConfig } from "../../config/content";
 import { formatDate } from "../../utils/date";
-export async function getStaticPaths() {
-  const posts = Object.values(import.meta.glob("../../content/blog/*.md", { eager: true }));
-  return posts.map((post: any) => ({ params: { slug: post.frontmatter.slug || post.file.split("/").pop().replace(".md", "") }, props: { post } }));
+import { published } from "../../utils/getPosts";
+export function getStaticPaths() {
+  return published.map(({ slug, post }) => ({ params: { slug }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content } = post;

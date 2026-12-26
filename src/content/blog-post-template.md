@@ -32,7 +32,7 @@ tags:
 image: "/assets/images/blog/your-slug-banner.webp"
 imageAlt: "Descriptive alt text for the banner image"
 canonicalURL: "https://my.awkward.space/blog/your-slug-here"
-draft: false
+draft: true
 
 ogTitle: ""
 ogDescription: ""
@@ -84,7 +84,7 @@ Content.
 | `image` | ✅ | Path | Banner image, relative to public/ |
 | `imageAlt` | ✅ | String | Accessible alt text for banner |
 | `canonicalURL` | ✅ | URL | Full `https://my.awkward.space/blog/{slug}` |
-| `draft` | ✅ | Boolean | Set `true` to hide from production |
+| `draft` | ✅ | Boolean | Set `false` to publish on the first build on or after date (Perth time). Source remains public. |
 | `ogTitle` | ✅ | String | Can differ from title for social platforms |
 | `ogDescription` | ✅ | String | Shorter/punchier than description |
 | `ogImage` | ✅ | Path | Usually same as `image` |
