@@ -18,6 +18,4 @@ if [[ -z "${CHROME_PATH:-}" ]]; then
   export CHROME_PATH
 fi
 mkdir -p node_modules/.cache
-node_modules/.bin/lighthouse http://127.0.0.1:4173/ --only-categories=performance --quiet \
-  --chrome-flags="--headless --disable-dev-shm-usage" --output=json --output-path=./node_modules/.cache/lighthouse.json
-node -e 'const score = require("./node_modules/.cache/lighthouse.json").categories.performance.score; console.log("Mobile performance", score); if (!Number.isFinite(score) || score < 0.8) process.exit(1)'
+node checks/performance.mjs
