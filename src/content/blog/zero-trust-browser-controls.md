@@ -36,7 +36,6 @@ keywords:
   - session telemetry
 ---
 
-![Cyan glowing hexagon over dark vaporwave grid representing secure browser enforcement](/assets/images/blog/zero-trust-browser-vaporwave.webp)
 
 # Zero Trust in a SaaS and AI World  
 ## Enforcing Zero Trust at the Browser Layer

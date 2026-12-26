@@ -34,7 +34,6 @@ keywords:
   - microsoft cloud security
 ---
 
-![Diagram showing Microsoft 365 breach path](/assets/images/blog/wa-m365-breach-lessons-banner.webp)
 
 # What the WA Government Microsoft 365 Incident Teaches Us About Preventable Breach Paths
 

@@ -1,4 +1,5 @@
 ---
+import StructuredData from "../components/StructuredData.astro";
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
 import { siteConfig } from "../config/content";
@@ -13,18 +14,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="generator" content={Astro.generator} />
+  <link rel="alternate" type="application/rss+xml" title="My Awkward Space" href="/rss.xml" />
+  {["/about/", "/speaker/"].includes(Astro.url.pathname) && <StructuredData />}
   <title>{title}</title><meta name="description" content={description} />
-  {!customSEO && <><link rel="canonical" href={canonical} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:image" content={new URL("/assets/images/george-coldham-1200.webp", Astro.site)} /><meta name="twitter:card" content="summary_large_image" /></>}
+  {!customSEO && <><link rel="canonical" href={canonical} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:image" content={new URL(Astro.url.pathname === "/speaker/" ? "/assets/images/speaking.jpg" : "/assets/images/george-coldham-1200.webp", Astro.site)} /><meta name="twitter:card" content="summary_large_image" /></>}
   <slot name="head" />
-  <script is:inline>
-    (() => {
-      let preference = "dark";
-      try { preference = localStorage.getItem("theme") || "dark"; } catch {}
-      const dark = preference === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : preference !== "light";
-      document.documentElement.classList.toggle("dark", dark);
-      document.documentElement.style.colorScheme = dark ? "dark" : "light";
-    })();
-  </script>
+  <script is:inline src="/theme-init.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>

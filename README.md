@@ -50,12 +50,13 @@ See the Speaking page section for how to manage upcoming talks.
 To add a new blog post:
 
 1. Create a new `.md` file in `src/content/blog/`
-2. Add frontmatter with title, date, and description:
+2. Add frontmatter with a title, date, draft flag and description:
 
 ```markdown
 ---
 title: "Your Post Title"
 date: "2024-01-30"
+draft: false
 description: "A short description"
 ---
 
@@ -64,7 +65,7 @@ description: "A short description"
 Your content here...
 ```
 
-3. The post will automatically appear on the home page
+3. Set `draft: true` while writing. Only an explicit `draft: false` releases the post on the first build on or after its date in Perth. Rebuild to release scheduled posts. Recent articles appear on the homepage. Source files remain public.
 
 ## 🌐 Deploying to Netlify
 
@@ -133,3 +134,10 @@ Sessionize event records can include submissions.
 The SVGO overrides use newer major versions of css-select and css-what.
 Remove them when upstream supports the patched dependency tree and confirm
 with `npm ci`, `npm audit` and `npm run build`.
+
+## Publishing and discovery
+
+The RSS feed at `/rss.xml` and sitemap at `/sitemap.xml` use the same published
+article list as the blog. Add new static routes to `src/pages/sitemap.xml.ts`.
+Check the feed and sitemap after changing slugs. The speaker social card is
+`public/assets/images/speaking.jpg`. Update it when the headline changes.

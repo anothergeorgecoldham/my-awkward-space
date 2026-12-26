@@ -13,20 +13,20 @@ tags:
   - Privileged Access
   - Incident Response
   - Control Plane Security
-image: "/assets/images/blog/when-your-management-plane-becomes-the-attack-surface-banner.png"
+image: "/assets/images/blog/management-plane-card.webp"
 imageAlt: "Illustration of a central admin identity connected to multiple corporate devices under attack"
 canonicalURL: "https://my.awkward.space/blog/when-your-management-plane-becomes-the-attack-surface"
 draft: false
 
 ogTitle: "When Your Management Plane Becomes the Attack Surface"
 ogDescription: "No malware, no exploit chain, just legitimate admin actions at scale."
-ogImage: "/assets/images/blog/when-your-management-plane-becomes-the-attack-surface-banner.png"
+ogImage: "/assets/images/blog/management-plane-card.webp"
 ogType: "article"
 
 twitterCard: "summary_large_image"
 twitterTitle: "When Your Management Plane Becomes the Attack Surface"
 twitterDescription: "What the Stryker Intune wipe incident reveals about identity, admin intent, and blast radius."
-twitterImage: "/assets/images/blog/when-your-management-plane-becomes-the-attack-surface-banner.png"
+twitterImage: "/assets/images/blog/management-plane-card.webp"
 
 keywords:
   - intune security
@@ -36,7 +36,6 @@ keywords:
   - admin plane detection
 ---
 
-![Illustration of management plane compromise impact](/assets/images/blog/when-your-management-plane-becomes-the-attack-surface-banner.png)
 
 # When Your Management Plane Becomes the Attack Surface
 
