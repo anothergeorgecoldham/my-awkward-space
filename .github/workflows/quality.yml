@@ -20,3 +20,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run quality
+      - name: Verify Netlify preview security headers
+        if: github.event_name == 'pull_request' && hashFiles('public/theme-init.js') != ''
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          for attempt in {1..12}; do
+            node checks/headers.mjs "https://deploy-preview-${PR_NUMBER}--precious-daffodil-afa92e.netlify.app" && exit 0
+            sleep 10
+          done
+          exit 1
