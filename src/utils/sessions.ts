@@ -31,8 +31,12 @@ export async function getSessions(): Promise<Session[]> {
       new Set(sessions.map(s => s.id)).size !== sessions.length
     ) throw new Error("Invalid session data");
     return sessions;
-  } catch {
-    console.warn("::warning::Using the checked-in Sessionize snapshot. Check feed availability and schema.");
+  } catch (error) {
+    // Avoid logging untrusted response text from JSON parsing failures.
+    const reason = error instanceof SyntaxError ? "Malformed JSON"
+      : error instanceof Error ? (error.name + " — " + error.message).replace(/\s+/g, " ").slice(0, 160)
+      : "Unknown feed error";
+    console.warn("::warning::Using the checked-in Sessionize snapshot. " + reason.replaceAll("%", "%25"));
     return fallback;
   }
 }
