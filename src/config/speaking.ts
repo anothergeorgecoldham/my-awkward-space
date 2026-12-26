@@ -29,7 +29,6 @@ export const audience: Record<number, string> = {
   93493: "Developer teams · Introductory",
   93497: "General audience · Introductory",
 };
-export const withMichelle = [190661, 190645, 190650];
 
 export const appearances = [
   ["13 Nov 2026", "BSides Perth", "Building a tiny passkey authenticator", "Slides and demo", "https://github.com/anothergeorgecoldham/bsidesperth2026"],

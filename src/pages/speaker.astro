@@ -2,10 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import Portrait from "../components/Portrait.astro";
 import { aboutContent, homeContent } from "../config/content";
-import { appearances, audience, biographies, tracks, withMichelle } from "../config/speaking";
+import { appearances, audience, biographies, tracks } from "../config/speaking";
 import { getSessions, paragraphs } from "../utils/sessions";
 
 const sessions = await getSessions();
+// The Sessionize submission describes the joint delivery. Both formats are available here.
+function websiteAbstract(talk: (typeof sessions)[number]) {
+  if (talk.id !== 190661) return talk.description;
+  return talk.description.replace(
+    "An AI-native development practitioner and a security architect follow one coding task",
+    "We follow one coding task"
+  );
+}
 const remaining = new Map(sessions.map(s => [s.id, s]));
 const groups = tracks.map(({ name, ids }) => ({
   name,
@@ -46,7 +54,7 @@ const next = homeContent.upcomingTalk;
       <div><p class="eyebrow accent-warm">For event organisers</p><h2>Explore the talks</h2></div>
       <a class="text-link" href="https://sessionize.com/georgecoldham">Sessionize profile</a>
     </div>
-    <p>Open a title for the full abstract. Timings reflect previous sessions. <a class="inline-link" href={invite}>Ask about a different length or workshop format.</a></p>
+    <p>I can present these talks solo or with a co-speaker. Open a title for the full abstract. Timings reflect previous sessions. <a class="inline-link" href={invite}>Ask about a different length or workshop format.</a></p>
     {groups.map(({name, talks}) => talks.length > 0 && (
       <div class="track">
         <h3>{name}</h3>
@@ -55,12 +63,11 @@ const next = homeContent.upcomingTalk;
             <details>
               <summary>
                 <span>{talk.title}
-                  {withMichelle.includes(talk.id) && <small>With Michelle Sandford</small>}
                   <small>{audience[talk.id]}</small>
                 </span>
               </summary>
               <div class="abstract">
-                {paragraphs(talk.description).map(part => Array.isArray(part)
+                {paragraphs(websiteAbstract(talk)).map(part => Array.isArray(part)
                   ? <ul>{part.map(item => <li>{item}</li>)}</ul>
                   : <p>{part}</p>)}
               </div>
