@@ -2,7 +2,7 @@ export const biographies = {
   Short: "George Coldham is a Cloud Solution Architect at Microsoft and founder of Global Security Community. Based in Perth, he uses live demos and hands-on experiments to explore what we trust when we sign in, write software or let AI agents act on our behalf.",
   Full: `George Coldham is a Cloud Solution Architect at Microsoft, international speaker, educator and founder of Global Security Community. He helps enterprise and public sector teams protect digital identities and decide how much authority to give AI systems.
 
-George likes to test security assumptions by building things. He’s turned a tiny microcontroller into a working passkey authenticator, built tools that use AI to review code and explored what happens when a coding agent follows instructions it should have ignored.
+George likes to test security assumptions by building things. He’s turned a tiny microcontroller into a working passkey authenticator and explored what happens when a coding agent follows instructions it should have ignored.
 
 His talks combine live demonstrations and storytelling with a question teams can take back to work. When software acts on our behalf, how do we know it stayed within the authority we gave it?
 
