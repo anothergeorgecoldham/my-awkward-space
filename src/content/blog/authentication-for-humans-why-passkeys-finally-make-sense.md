@@ -37,7 +37,6 @@ keywords:
   - passwordless authentication
 ---
 
-![Passkeys Authentication Banner](/assets/images/blog/passkeys-authentication-humans-banner.webp)
 
 # Authentication for Humans Why Passkeys Finally Make Sense
 

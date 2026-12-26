@@ -9,7 +9,7 @@
   - tags: YAML list format, Title Case
   - readTime: format as "X min read"
   - canonicalURL: always use full URL with https://my.awkward.space/blog/ prefix
-  - image paths: relative to public/, e.g. /images/blog/your-banner.webp
+  - image paths: store banners in src/assets/blog and reference /assets/images/blog/your-banner.webp
   - ogTitle/twitterTitle: can differ from title for social optimisation
   - ogDescription/twitterDescription: shorter, punchier than description
   - keywords: lowercase, SEO-focused search terms
@@ -49,7 +49,6 @@ keywords:
   - keyword two
 ---
 
-![Banner alt text](/assets/images/blog/your-slug-banner.webp)
 
 # Article Title
 
@@ -81,7 +80,7 @@ Content.
 | `readTime` | ✅ | String | Format: `"X min read"` |
 | `slug` | ✅ | String | Must match filename. Kebab-case, lowercase |
 | `tags` | ✅ | YAML list | Title Case. Used for categorisation |
-| `image` | ✅ | Path | Banner image, relative to public/ |
+| `image` | ✅ | Path | Banner URL under `/assets/images/blog/` |
 | `imageAlt` | ✅ | String | Accessible alt text for banner |
 | `canonicalURL` | ✅ | URL | Full `https://my.awkward.space/blog/{slug}` |
 | `draft` | ✅ | Boolean | Set `false` to publish on the first build on or after date (Perth time). Source remains public. |

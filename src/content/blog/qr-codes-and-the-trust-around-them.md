@@ -32,7 +32,6 @@ keywords:
   - authentication
 ---
 
-![Illustration of a peeling QR-code sticker covering another code on a parking payment terminal, framed by a phone scanner.](/assets/images/blog/qr-codes-trust-banner.webp)
 
 QR codes are everywhere now. We find them on restaurant menus, parking meters, hotel Wi-Fi cards and conference badges, as well as payment terminals, posters and packaging. They turn up in authentication flows too. Somewhere along the way, scanning one became such a normal interaction that most of us barely think about what we are doing: point the camera, tap the banner and continue.
 

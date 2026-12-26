@@ -36,7 +36,6 @@ keywords:
   - secure AI development
 ---
 
-![Secure CLI AI coding agents banner illustrating developer security controls](/assets/images/blog/secure-cli-ai-agents-banner.webp)
 
 # Secure by Design for CLI AI Coding Agents
 
