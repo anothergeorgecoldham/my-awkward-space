@@ -137,3 +137,10 @@ Sessionize event records can include submissions.
 The SVGO overrides use newer major versions of css-select and css-what.
 Remove them when upstream supports the patched dependency tree and confirm
 with `npm ci`, `npm audit` and `npm run build`.
+
+## Publishing and discovery
+
+The RSS feed at `/rss.xml` and sitemap at `/sitemap.xml` use the same published
+article list as the blog. Add new static routes to `src/pages/sitemap.xml.ts`.
+Check the feed and sitemap after changing slugs. The speaker social card is
+`public/assets/images/speaking.jpg`. Update it when the headline changes.
